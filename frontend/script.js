@@ -97,3 +97,29 @@ navItems.forEach(function(item) {
         document.querySelector(".hamburger").classList.remove("open");
     });
 });
+
+// Switch Language Script
+function switchHistoryLang(lang) {
+    const mlBlock = document.getElementById('history-ml');
+    const enBlock = document.getElementById('history-en');
+    const btnMl = document.getElementById('btn-ml');
+    const btnEn = document.getElementById('btn-en');
+    const primaryCol = getComputedStyle(document.documentElement).getPropertyValue('--primary-color') || '#8B0000';
+
+    if (lang === 'ml') {
+        mlBlock.style.display = 'block';
+        enBlock.style.display = 'none';
+        btnMl.style.background = primaryCol;
+        btnMl.style.color = '#fff';
+        btnEn.style.background = 'transparent';
+        btnEn.style.color = primaryCol;
+    } else {
+        mlBlock.style.display = 'none';
+        enBlock.style.display = 'block';
+        btnEn.style.background = primaryCol;
+        btnEn.style.color = '#fff';
+        btnMl.style.background = 'transparent';
+        btnMl.style.color = primaryCol;
+    }
+}
+
